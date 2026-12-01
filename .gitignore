@@ -1,0 +1,27 @@
+# --- Secrets: never commit API keys ---
+.env
+
+# --- Python virtual environment and caches ---
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# --- Downloaded log datasets (large, third-party; re-download with the README steps) ---
+data/attack_logs/*
+!data/attack_logs/.gitkeep
+data/benign_logs/*
+!data/benign_logs/.gitkeep
+*.evtx
+
+# --- Downloaded tool binaries (Chainsaw etc.) ---
+tools/*
+!tools/.gitkeep
+
+# --- Large raw outputs (Chainsaw JSON). The small results CSV IS committed. ---
+results/raw/*
+!results/raw/.gitkeep
+
+# --- OS / editor clutter ---
+.DS_Store
+.vscode/
