@@ -14,13 +14,12 @@ data/benign_logs/*
 !data/benign_logs/.gitkeep
 *.evtx
 
-# --- Downloaded tool binaries (Chainsaw etc.) ---
+# --- Downloaded tool binaries (Chainsaw) ---
 tools/*
 !tools/.gitkeep
 
-# --- Large raw outputs (Chainsaw JSON). The small results CSV IS committed. ---
-results/raw/*
-!results/raw/.gitkeep
+# --- Chainsaw's temporary JSON output ---
+results/*.json
 
 # --- OS / editor clutter ---
 .DS_Store

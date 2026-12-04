@@ -1,0 +1,24 @@
+title: Security Event Log Cleared
+id: 284489f5-b455-4563-9e47-c7890decb9cf
+status: experimental
+description: Detects the Windows Security log being cleared (Event ID 1102). Attackers clear logs to hide what they did.
+references:
+    - https://attack.mitre.org/techniques/T1070/
+author: Portfolio test rule
+date: 2026-12-01
+tags:
+    - attack.stealth
+    - attack.t1070
+logsource:
+    product: windows
+# No "service: security" here on purpose: Chainsaw's mapping only lets
+# Security-Auditing events through for that service, but Event 1102 is written
+# by the Eventlog provider. Matching on Channel avoids that mismatch.
+detection:
+    selection:
+        Channel: 'Security'
+        EventID: 1102
+    condition: selection
+falsepositives:
+    - An admin clearing logs on purpose (should still be reviewed)
+level: high
